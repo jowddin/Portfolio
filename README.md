@@ -1,5 +1,7 @@
 # Mohammed Foysal — Portfolio
 
+Live website: https://jowddin.vercel.app
+
 Personal portfolio website of Mohammed Foysal, a Computer Science student at the University of the People, learning Python, Java and cybersecurity.
 
 ## Pages
@@ -55,3 +57,6 @@ Every later change on GitHub updates the live site.
 - Email: edu.faisal7@gmail.com
 - GitHub: https://github.com/jowddin
 - LinkedIn: https://www.linkedin.com/in/jowddin
+- Facebook: https://www.facebook.com/jowddin
+- Instagram: https://www.instagram.com/jowddin
+- X: https://x.com/jowddin
