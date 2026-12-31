@@ -1,0 +1,170 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system
+ * @theme inline  connects the variables to Tailwind classes (--color-primary -> bg-primary).
+ * :root          holds the actual values (colours use oklch).
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --font-display: "Space Grotesk", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  /* Tells phones that the site is already dark, so they don't recolor it */
+  color-scheme: dark;
+  --radius: 1rem;
+  --background: #060d16; /* page */
+  --foreground: #eaf4fa; /* main text */
+  --card: #0e1b29;
+  --card-foreground: #eaf4fa;
+  --popover: #0e1b29;
+  --popover-foreground: #eaf4fa;
+  --primary: #8fdcff; /* blue light */
+  --primary-foreground: #04121d;
+  --secondary: #16293a;
+  --secondary-foreground: #cfe8f6;
+  --muted: #0a1420; /* every second section */
+  --muted-foreground: #a9bfce;
+  --accent: #ffb066; /* orange light */
+  --accent-foreground: #1d0f02;
+  --destructive: #ff9a9a;
+  --destructive-foreground: #1d0404;
+  --border: #20364a;
+  --input: #35536b;
+  --ring: #8fdcff;
+  --chart-1: #8fdcff;
+  --chart-2: #ffb066;
+  --chart-3: #5ce0b2;
+  --chart-4: #4fb4e0;
+  --chart-5: #ff9a3d;
+  --sidebar: #0a1420;
+  --sidebar-foreground: #eaf4fa;
+  --sidebar-primary: #8fdcff;
+  --sidebar-primary-foreground: #04121d;
+  --sidebar-accent: #16293a;
+  --sidebar-accent-foreground: #cfe8f6;
+  --sidebar-border: #20364a;
+  --sidebar-ring: #8fdcff;
+  --gradient-hero:
+    radial-gradient(90% 80% at 85% 0%, #17435a 0%, transparent 70%),
+    radial-gradient(70% 60% at 10% 100%, #3a2412 0%, transparent 70%),
+    linear-gradient(#050b13, #081523);
+  --shadow-card: 0 18px 36px -24px #000;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+
+  /* Long words go to a new line, so nothing is cut off on small phones */
+  body {
+    overflow-wrap: anywhere;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+@utility bg-hero {
+  background-image: var(--gradient-hero);
+}
+/* The name, colored from orange to blue like the banner */
+@utility text-name {
+  color: transparent;
+  background-image: linear-gradient(90deg, #ffb066, #ffffff 50%, #8fdcff);
+  background-clip: text;
+}
+@utility bg-ring-light {
+  background-image: linear-gradient(135deg, #ffb066, #8fdcff);
+}
+@utility shadow-card {
+  box-shadow: var(--shadow-card);
+}
+@utility grid-dots {
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--primary-foreground) 18%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@utility animate-rise {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Turn off movement for visitors who ask their device to reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise {
+    animation: none;
+  }
+}
